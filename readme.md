@@ -2,6 +2,26 @@
 
 Personal Neovim configuration managed as a Stow package.
 
+## Theme
+
+Uses [sainnhe/everforest](https://github.com/sainnhe/everforest) in Dark Medium,
+with an opaque `#2d353b` background, low UI contrast and no italics. Lualine
+uses the matching theme; indentation guides follow the `Whitespace` highlight.
+The existing layout, keymaps and statusline sections are preserved.
+
+Everforest is the only theme activated at startup. Vague, Rose Pine,
+Brightburn and Darcula remain available through `:colorscheme`.
+Open a new Neovim instance to load the configuration. `:lua ColorMyPencils()`
+restores Everforest after trying another installed theme.
+
+Local `ColorScheme` overrides borrow Rose Pine's bold emphasis for titles,
+statements and builtin symbols while preserving Everforest colors. Italics
+remain disabled as in the previous Rose Pine setup. Directories use Everforest
+aqua (`#7fbbb3`) in bold, including Netrw, instead of the default green.
+Netrw's trailing directory `/` uses the same style as the directory name;
+executable and symlink markers keep their own highlighting.
+Overrides reapply whenever Everforest is selected.
+
 ## Requirements
 
 - Neovim >= 0.12
